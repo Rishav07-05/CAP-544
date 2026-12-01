@@ -1,0 +1,32 @@
+export const CATEGORIES = [
+  { id: 'all', label: 'All Activities' },
+  { id: 'Sports', label: 'Sports' },
+  { id: 'Hackathons', label: 'Hackathons' },
+  { id: 'Clubs', label: 'Clubs' },
+  { id: 'Workshops', label: 'Workshops' },
+  { id: 'Volunteering', label: 'Volunteering' },
+  { id: 'Project Teams', label: 'Project Teams' },
+  { id: 'Events', label: 'Events' },
+  { id: 'Other', label: 'Other' },
+];
+
+export const LOCATIONS = [
+  'All Locations',
+  'Boys Hostel 1',
+  'Boys Hostel 2',
+  'Boys Hostel 3',
+  'Boys Hostel 4',
+  'Boys Hostel 5',
+  'Boys Hostel 6',
+  'Girls Hostel 1',
+  'Girls Hostel 2',
+  'Girls Hostel 3',
+  'Girls Hostel 4',
+  'Girls Hostel 5',
+  'Girls Hostel 6',
+  'Block 34',
+  'Academic Block',
+  'University Auditorium',
+  'Campus Ground',
+  'Uni Mall',
+];
