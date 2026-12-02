@@ -57,66 +57,60 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] grid lg:grid-cols-2">
+    <div className="min-h-screen bg-black grid lg:grid-cols-2">
       {/* Left Charcoal Panel */}
-      <div className="hidden lg:flex flex-col justify-between bg-[#303331] text-[#F8F6F0] p-12">
+      <div className="hidden lg:flex flex-col justify-between bg-[#0A0A0A] border-r border-[#292929] text-[#CFBFA0] p-12">
         <Link to="/" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#71816C] text-white flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-[#181818] border border-[#292929] text-[#FA3518] flex items-center justify-center">
             <Compass className="w-4 h-4" />
           </div>
-          <span className="font-display font-semibold text-lg">LPU Hooks</span>
+          <span className="font-display font-semibold text-lg">
+            LPU <span className="text-[#FA3518]">Hooks</span>
+          </span>
         </Link>
 
         <div className="space-y-6 max-w-md">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#A8B8A2] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#FA3518] mb-2">
               Student Portal
             </p>
-            <h2 className="font-display text-3xl font-semibold leading-snug text-[#F8F6F0]">
+            <h2 className="font-display text-3xl font-semibold leading-snug text-[#CFBFA0]">
               Find your people. Make campus count.
             </h2>
-            <p className="mt-3 text-[#E9E1D2]/85 text-sm leading-relaxed">
+            <p className="mt-3 text-[#CFBFA0/75] text-sm leading-relaxed">
               Sign in with your Registration ID and university email to discover hostel
               matches, hackathon squads, and campus workshops.
             </p>
           </div>
-
-          <div className="rounded-2xl overflow-hidden border border-[#424743]">
-            <img
-              src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80"
-              alt="Campus student gathering"
-              className="w-full h-52 object-cover"
-            />
-          </div>
         </div>
 
-        <p className="text-xs text-[#E9E1D2]/60">
+        <p className="text-xs text-[#CFBFA0/50]">
           LPU Hooks • Built for student collaboration across hostels &amp; blocks
         </p>
       </div>
 
-      {/* Right Warm Ivory + White Form Card */}
-      <div className="flex items-center justify-center p-6 sm:p-10 bg-[#F8F6F0]">
-        <div className="w-full max-w-md bg-white rounded-2xl border border-[#E5E2DA] shadow-[0_4px_24px_rgba(48,51,49,0.05)] p-7 sm:p-9">
+      {/* Right Dark Form Card */}
+      <div className="flex items-center justify-center p-6 sm:p-10 bg-black">
+        <div className="w-full max-w-md bg-[#111111] rounded-xl border border-[#292929] p-7 sm:p-9">
           <div className="lg:hidden flex items-center gap-2 mb-6">
-            <div className="w-8 h-8 rounded-lg bg-[#303331] text-white flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#181818] border border-[#292929] text-[#FA3518] flex items-center justify-center">
               <Compass className="w-4 h-4" />
             </div>
-            <span className="font-display font-semibold text-lg text-[#303331]">
-              LPU <span className="text-[#71816C]">Hooks</span>
+            <span className="font-display font-semibold text-lg text-[#CFBFA0]">
+              LPU <span className="text-[#FA3518]">Hooks</span>
             </span>
           </div>
 
-          <h1 className="font-display text-2xl font-semibold text-[#303331]">
+          <h1 className="font-display text-2xl font-semibold text-[#CFBFA0]">
             Sign in to LPU Hooks
           </h1>
-          <p className="text-sm text-[#777D77] mt-1">
+          <p className="text-sm text-[#CFBFA0/75] mt-1">
             Enter your student credentials to continue.
           </p>
 
           {authError && (
-            <div className="mt-4 p-3 rounded-xl bg-[#F7ECE5] border border-[#C47B55] text-[#303331] text-xs font-medium flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-[#C47B55] shrink-0" />
+            <div className="mt-4 p-3 rounded-lg bg-[#FA3518]/10 border border-[#FA3518]/40 text-[#CFBFA0] text-xs font-medium flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-[#FA3518] shrink-0" />
               <span>{authError}</span>
             </div>
           )}
@@ -160,11 +154,11 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-[#777D77]">
+          <p className="mt-6 text-center text-sm text-[#CFBFA0/75]">
             New to LPU Hooks?{' '}
             <Link
               to="/register"
-              className="font-semibold text-[#71816C] hover:text-[#303331] transition-colors"
+              className="font-semibold text-[#FA3518] hover:text-[#D92B14] transition-colors"
             >
               Sign Up
             </Link>

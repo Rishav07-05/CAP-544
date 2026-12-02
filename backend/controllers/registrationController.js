@@ -1,6 +1,7 @@
 import Post from '../models/Post.js';
 import Registration from '../models/Registration.js';
 import { formatPost } from './postController.js';
+import { getTodayIST } from '../utils/dateUtils.js';
 
 // @desc    Register logged-in student for an activity post
 // @route   POST /api/registrations/:postId
@@ -25,7 +26,7 @@ export const registerForPost = async (req, res, next) => {
       throw new Error('Registrations are closed for this activity.');
     }
 
-    const today = new Date().toISOString().split('T')[0];
+    const today = getTodayIST();
     if (post.registrationDeadline && today > post.registrationDeadline) {
       res.status(400);
       throw new Error('The registration deadline for this activity has passed.');
@@ -125,15 +126,25 @@ export const cancelRegistration = async (req, res, next) => {
 // @access  Private
 export const getMyRegistrations = async (req, res, next) => {
   try {
-    const myRegs = await Registration.find({
-      user: req.user._id,
-      status: 'registered',
-    })
-      .populate({
-        path: 'post',
-        populate: { path: 'createdBy', select: 'name course hostel profileImage' },
+    const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit, 10) || 20));
+    const skip = (page - 1) * limit;
+
+    const [totalCount, myRegs] = await Promise.all([
+      Registration.countDocuments({ user: req.user._id, status: 'registered' }),
+      Registration.find({
+        user: req.user._id,
+        status: 'registered',
       })
-      .sort({ createdAt: -1 });
+        .populate({
+          path: 'post',
+          populate: { path: 'createdBy', select: 'name course hostel profileImage' },
+        })
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+    ]);
 
     const validPosts = myRegs.map((r) => r.post).filter(Boolean);
     const postIds = validPosts.map((p) => p._id);
@@ -141,7 +152,9 @@ export const getMyRegistrations = async (req, res, next) => {
     const allRegs = await Registration.find({
       post: { $in: postIds },
       status: 'registered',
-    }).populate('user', 'name course hostel profileImage');
+    })
+      .populate('user', 'name course hostel profileImage')
+      .lean();
 
     const grouped = new Map();
     for (const reg of allRegs) {
@@ -157,6 +170,9 @@ export const getMyRegistrations = async (req, res, next) => {
     res.status(200).json({
       success: true,
       count: posts.length,
+      totalCount,
+      page,
+      totalPages: Math.max(1, Math.ceil(totalCount / limit)),
       posts,
     });
   } catch (error) {

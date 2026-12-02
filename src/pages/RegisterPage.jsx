@@ -105,66 +105,60 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] grid lg:grid-cols-2">
+    <div className="min-h-screen bg-black grid lg:grid-cols-2">
       {/* Left Charcoal Panel */}
-      <div className="hidden lg:flex flex-col justify-between bg-[#303331] text-[#F8F6F0] p-12">
+      <div className="hidden lg:flex flex-col justify-between bg-[#0A0A0A] border-r border-[#292929] text-[#CFBFA0] p-12">
         <Link to="/" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#71816C] text-white flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-[#181818] border border-[#292929] text-[#FA3518] flex items-center justify-center">
             <Compass className="w-4 h-4" />
           </div>
-          <span className="font-display font-semibold text-lg">LPU Hooks</span>
+          <span className="font-display font-semibold text-lg">
+            LPU <span className="text-[#FA3518]">Hooks</span>
+          </span>
         </Link>
 
         <div className="space-y-6 max-w-md">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#A8B8A2] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#FA3518] mb-2">
               Join LPU Hooks
             </p>
-            <h2 className="font-display text-3xl font-semibold leading-snug text-[#F8F6F0]">
+            <h2 className="font-display text-3xl font-semibold leading-snug text-[#CFBFA0]">
               Find your people. Make campus count.
             </h2>
-            <p className="mt-3 text-[#E9E1D2]/85 text-sm leading-relaxed">
+            <p className="mt-3 text-[#CFBFA0/75] text-sm leading-relaxed">
               Create your student account with your Registration ID to join sports
               matches, build hackathon teams, and host campus events.
             </p>
           </div>
-
-          <div className="rounded-2xl overflow-hidden border border-[#424743]">
-            <img
-              src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"
-              alt="Students collaborating on campus"
-              className="w-full h-52 object-cover"
-            />
-          </div>
         </div>
 
-        <p className="text-xs text-[#E9E1D2]/60">
+        <p className="text-xs text-[#CFBFA0/50]">
           LPU Hooks • Built for student collaboration across hostels &amp; blocks
         </p>
       </div>
 
-      {/* Right Warm Ivory + White Form Card */}
-      <div className="flex items-center justify-center p-6 sm:p-10 bg-[#F8F6F0]">
-        <div className="w-full max-w-md bg-white rounded-2xl border border-[#E5E2DA] shadow-[0_4px_24px_rgba(48,51,49,0.05)] p-7 sm:p-9">
+      {/* Right Dark Form Card */}
+      <div className="flex items-center justify-center p-6 sm:p-10 bg-black">
+        <div className="w-full max-w-md bg-[#111111] rounded-xl border border-[#292929] p-7 sm:p-9">
           <div className="lg:hidden flex items-center gap-2 mb-6">
-            <div className="w-8 h-8 rounded-lg bg-[#303331] text-white flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#181818] border border-[#292929] text-[#FA3518] flex items-center justify-center">
               <Compass className="w-4 h-4" />
             </div>
-            <span className="font-display font-semibold text-lg text-[#303331]">
-              LPU <span className="text-[#71816C]">Hooks</span>
+            <span className="font-display font-semibold text-lg text-[#CFBFA0]">
+              LPU <span className="text-[#FA3518]">Hooks</span>
             </span>
           </div>
 
-          <h1 className="font-display text-2xl font-semibold text-[#303331]">
+          <h1 className="font-display text-2xl font-semibold text-[#CFBFA0]">
             Create your account
           </h1>
-          <p className="text-sm text-[#777D77] mt-1">
+          <p className="text-sm text-[#CFBFA0/75] mt-1">
             Sign up with your LPU student details.
           </p>
 
           {authError && (
-            <div className="mt-4 p-3 rounded-xl bg-[#F7ECE5] border border-[#C47B55] text-[#303331] text-xs font-medium flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-[#C47B55] shrink-0" />
+            <div className="mt-4 p-3 rounded-lg bg-[#FA3518]/10 border border-[#FA3518]/40 text-[#CFBFA0] text-xs font-medium flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-[#FA3518] shrink-0" />
               <span>{authError}</span>
             </div>
           )}
@@ -216,20 +210,20 @@ export default function RegisterPage() {
               <div>
                 <label
                   htmlFor="register-hostel"
-                  className="block text-sm font-medium text-[#303331] mb-1.5"
+                  className="block text-sm font-medium text-[#CFBFA0] mb-1.5"
                 >
                   Hostel
                 </label>
                 <div className="relative">
-                  <Home className="w-4 h-4 text-[#777D77] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Home className="w-4 h-4 text-[#CFBFA0/50] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <select
                     id="register-hostel"
                     value={form.hostel}
                     onChange={(e) => setForm({ ...form, hostel: e.target.value })}
-                    className={`w-full rounded-[10px] border bg-white pl-10 pr-3.5 py-2.5 text-sm text-[#303331] focus:outline-none focus:ring-2 focus:ring-[#71816C]/20 ${
+                    className={`w-full rounded-lg border bg-[#0A0A0A] pl-10 pr-3.5 py-2.5 text-sm text-[#CFBFA0] focus:outline-none focus:ring-2 focus:ring-[#FA3518]/20 ${
                       errors.hostel
-                        ? 'border-[#C47B55] focus:border-[#C47B55]'
-                        : 'border-[#E5E2DA] focus:border-[#71816C]'
+                        ? 'border-[#FA3518] focus:border-[#FA3518]'
+                        : 'border-[#292929] focus:border-[#FA3518]'
                     }`}
                   >
                     {HOSTEL_OPTIONS.map((hostel) => (
@@ -240,7 +234,7 @@ export default function RegisterPage() {
                   </select>
                 </div>
                 {errors.hostel && (
-                  <p className="mt-1.5 text-xs font-medium text-[#B26B46]">
+                  <p className="mt-1.5 text-xs font-medium text-[#FA3518]">
                     {errors.hostel}
                   </p>
                 )}
@@ -275,11 +269,11 @@ export default function RegisterPage() {
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-[#777D77]">
+          <p className="mt-6 text-center text-sm text-[#CFBFA0/75]">
             Already have an account?{' '}
             <Link
               to="/login"
-              className="font-semibold text-[#71816C] hover:text-[#303331] transition-colors"
+              className="font-semibold text-[#FA3518] hover:text-[#D92B14] transition-colors"
             >
               Sign in
             </Link>

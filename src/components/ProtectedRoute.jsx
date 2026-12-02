@@ -7,10 +7,10 @@ export default function ProtectedRoute({ children }) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F5F4EF] flex items-center justify-center">
-        <div className="bg-white border border-[#E5E2DA] rounded-2xl px-6 py-5 flex items-center gap-3 shadow-xs">
-          <div className="w-5 h-5 rounded-full border-2 border-[#71816C] border-t-transparent animate-spin" />
-          <p className="text-sm font-medium text-[#777D77]">Restoring session...</p>
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="bg-[#111111] border border-[#292929] rounded-xl px-6 py-5 flex items-center gap-3">
+          <div className="w-5 h-5 rounded-full border-2 border-[#FA3518] border-t-transparent animate-spin" />
+          <p className="text-sm font-medium text-[#CFBFA0/75]">Restoring session...</p>
         </div>
       </div>
     );

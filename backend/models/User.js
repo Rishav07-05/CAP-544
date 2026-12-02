@@ -54,6 +54,26 @@ const userSchema = new mongoose.Schema(
       type: [String],
       default: ['Campus Events', 'Clubs'],
     },
+    technicalSkills: {
+      type: [String],
+      default: [],
+    },
+    nonTechnicalSkills: {
+      type: [String],
+      default: [],
+    },
+    preferredCollaborationAreas: {
+      type: [String],
+      default: [],
+    },
+    preferredRoles: {
+      type: [String],
+      default: [],
+    },
+    lookingForTeammates: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: { createdAt: true, updatedAt: true },
@@ -83,6 +103,11 @@ userSchema.methods.toSafeObject = function toSafeObject() {
     avatar: this.profileImage,
     bio: this.bio,
     interests: this.interests,
+    technicalSkills: this.technicalSkills || [],
+    nonTechnicalSkills: this.nonTechnicalSkills || [],
+    preferredCollaborationAreas: this.preferredCollaborationAreas || [],
+    preferredRoles: this.preferredRoles || [],
+    lookingForTeammates: Boolean(this.lookingForTeammates),
     createdAt: this.createdAt,
   };
 };

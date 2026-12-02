@@ -4,6 +4,7 @@ import { useAuth } from './AuthContext';
 import {
   postService,
   registrationService,
+  bookmarkService,
   getApiErrorMessage,
 } from '../services/api';
 
@@ -12,6 +13,8 @@ const AppContext = createContext(null);
 export function AppProvider({ children }) {
   const { user, isAuthenticated, updateUserProfile } = useAuth();
   const [activities, setActivities] = useState([]);
+  const [pagination, setPagination] = useState({ page: 1, totalPages: 1, totalCount: 0 });
+  const [bookmarkedIds, setBookmarkedIds] = useState([]);
   const [activitiesLoading, setActivitiesLoading] = useState(false);
   const [activitiesError, setActivitiesError] = useState('');
   const [toast, setToast] = useState(null);
@@ -26,13 +29,19 @@ export function AppProvider({ children }) {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const fetchActivities = useCallback(async (params = {}) => {
+  const fetchActivities = useCallback(async (params = {}, { append = false } = {}) => {
     setActivitiesLoading(true);
     setActivitiesError('');
     try {
       const { data } = await postService.getAll(params);
-      setActivities(data.posts || []);
-      return data.posts || [];
+      const nextPosts = data.posts || [];
+      setActivities((prev) => (append ? [...prev, ...nextPosts] : nextPosts));
+      setPagination({
+        page: data.page || 1,
+        totalPages: data.totalPages || 1,
+        totalCount: data.totalCount ?? nextPosts.length,
+      });
+      return nextPosts;
     } catch (error) {
       const msg = getApiErrorMessage(error, 'Failed to load campus activities.');
       setActivitiesError(msg);
@@ -43,12 +52,20 @@ export function AppProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      fetchActivities();
-    } else {
+    if (!isAuthenticated) {
       setActivities([]);
+      setBookmarkedIds([]);
+      setPagination({ page: 1, totalPages: 1, totalCount: 0 });
+      return;
     }
-  }, [isAuthenticated, fetchActivities]);
+
+    bookmarkService
+      .getMy()
+      .then(({ data }) => {
+        setBookmarkedIds((data.posts || []).map((p) => p.id));
+      })
+      .catch(() => {});
+  }, [isAuthenticated]);
 
   const fetchPostById = useCallback(async (id) => {
     const { data } = await postService.getById(id);
@@ -105,11 +122,42 @@ export function AppProvider({ children }) {
     return data.posts || [];
   }, []);
 
+  const fetchMyBookmarks = useCallback(async () => {
+    const { data } = await bookmarkService.getMy();
+    const posts = data.posts || [];
+    setBookmarkedIds(posts.map((p) => p.id));
+    return posts;
+  }, []);
+
+  const toggleBookmark = async (postId) => {
+    const isSaved = bookmarkedIds.includes(postId);
+    if (isSaved) {
+      await bookmarkService.remove(postId);
+      setBookmarkedIds((prev) => prev.filter((id) => id !== postId));
+      showToast('Removed from saved activities.');
+      return false;
+    }
+    await bookmarkService.add(postId);
+    setBookmarkedIds((prev) => [...prev, postId]);
+    showToast('Activity saved!');
+    return true;
+  };
+
+  const updateActivityStatus = async (postId, status) => {
+    const { data } = await postService.updateStatus(postId, status);
+    setActivities((prev) =>
+      prev.map((item) => (item.id === postId ? data.post : item))
+    );
+    showToast(data.message || `Activity marked as ${status}.`);
+    return data.post;
+  };
+
   return (
     <AppContext.Provider
       value={{
         user,
         activities,
+        pagination,
         activitiesLoading,
         activitiesError,
         fetchActivities,
@@ -121,6 +169,10 @@ export function AppProvider({ children }) {
         leaveActivity,
         fetchMyCreated,
         fetchMyJoined,
+        fetchMyBookmarks,
+        bookmarkedIds,
+        toggleBookmark,
+        updateActivityStatus,
         updateProfile: updateUserProfile,
         showToast,
       }}
@@ -130,22 +182,22 @@ export function AppProvider({ children }) {
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 max-w-sm">
           <div
-            className={`flex items-center gap-3 px-4 py-3 rounded-xl border shadow-[0_8px_24px_rgba(48,51,49,0.1)] text-sm font-medium ${
+            className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-sm font-medium ${
               toast.type === 'error'
-                ? 'bg-[#F7ECE5] border-[#C47B55] text-[#303331]'
-                : 'bg-white border-[#E5E2DA] text-[#303331]'
+                ? 'bg-[#181818] border-[#FA3518]/60 text-[#CFBFA0]'
+                : 'bg-[#181818] border-[#292929] text-[#CFBFA0]'
             }`}
           >
             {toast.type === 'error' ? (
-              <AlertCircle className="w-4 h-4 text-[#C47B55] shrink-0" />
+              <AlertCircle className="w-4 h-4 text-[#FA3518] shrink-0" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 text-[#71816C] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#FA3518] shrink-0" />
             )}
             <span className="flex-1">{toast.message}</span>
             <button
               type="button"
               onClick={() => setToast(null)}
-              className="text-[#777D77] hover:text-[#303331] cursor-pointer"
+              className="text-[#CFBFA0/75] hover:text-[#CFBFA0] cursor-pointer"
               aria-label="Close notification"
             >
               <X className="w-4 h-4" />

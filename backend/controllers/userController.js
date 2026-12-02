@@ -1,6 +1,33 @@
 import User from '../models/User.js';
 import { uploadImageBuffer } from '../config/cloudinary.js';
 
+function parseTagArray(input, maxItems = 15, maxLen = 40) {
+  let items = [];
+  if (Array.isArray(input)) {
+    items = input;
+  } else if (typeof input === 'string') {
+    try {
+      const parsed = JSON.parse(input);
+      items = Array.isArray(parsed) ? parsed : input.split(',');
+    } catch {
+      items = input.split(',');
+    }
+  }
+  const seen = new Set();
+  const result = [];
+  for (const raw of items) {
+    const clean = String(raw).trim().slice(0, maxLen);
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      result.push(clean);
+    }
+    if (result.length >= maxItems) break;
+  }
+  return result;
+}
+
 // @desc    Get logged-in student profile
 // @route   GET /api/users/profile
 // @access  Private
@@ -26,7 +53,18 @@ export const updateUserProfile = async (req, res, next) => {
       throw new Error('User not found.');
     }
 
-    const { name, course, hostel, bio, interests } = req.body;
+    const {
+      name,
+      course,
+      hostel,
+      bio,
+      interests,
+      technicalSkills,
+      nonTechnicalSkills,
+      preferredCollaborationAreas,
+      preferredRoles,
+      lookingForTeammates,
+    } = req.body;
 
     if (req.file) {
       const uploadResult = await uploadImageBuffer(
@@ -36,32 +74,27 @@ export const updateUserProfile = async (req, res, next) => {
       user.profileImage = uploadResult.secure_url;
     }
 
-    if (name !== undefined && name.trim()) user.name = name.trim();
-    if (course !== undefined && course.trim()) user.course = course.trim();
-    if (hostel !== undefined && hostel.trim()) user.hostel = hostel.trim();
-    if (bio !== undefined) user.bio = bio.trim();
+    if (typeof name === 'string' && name.trim()) user.name = name.trim();
+    if (typeof course === 'string' && course.trim()) user.course = course.trim();
+    if (typeof hostel === 'string' && hostel.trim()) user.hostel = hostel.trim();
+    if (typeof bio === 'string') user.bio = bio.trim().slice(0, 500);
 
-    if (interests !== undefined) {
-      if (Array.isArray(interests)) {
-        user.interests = interests.map((item) => String(item).trim()).filter(Boolean);
-      } else if (typeof interests === 'string') {
-        try {
-          const parsed = JSON.parse(interests);
-          if (Array.isArray(parsed)) {
-            user.interests = parsed.map((item) => String(item).trim()).filter(Boolean);
-          } else {
-            user.interests = interests
-              .split(',')
-              .map((item) => item.trim())
-              .filter(Boolean);
-          }
-        } catch {
-          user.interests = interests
-            .split(',')
-            .map((item) => item.trim())
-            .filter(Boolean);
-        }
-      }
+    if (interests !== undefined) user.interests = parseTagArray(interests);
+    if (technicalSkills !== undefined) {
+      user.technicalSkills = parseTagArray(technicalSkills);
+    }
+    if (nonTechnicalSkills !== undefined) {
+      user.nonTechnicalSkills = parseTagArray(nonTechnicalSkills);
+    }
+    if (preferredCollaborationAreas !== undefined) {
+      user.preferredCollaborationAreas = parseTagArray(preferredCollaborationAreas);
+    }
+    if (preferredRoles !== undefined) {
+      user.preferredRoles = parseTagArray(preferredRoles);
+    }
+    if (lookingForTeammates !== undefined) {
+      user.lookingForTeammates =
+        lookingForTeammates === true || lookingForTeammates === 'true';
     }
 
     await user.save();

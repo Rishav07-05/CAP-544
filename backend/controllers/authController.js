@@ -1,6 +1,10 @@
 import User from '../models/User.js';
 import generateToken from '../utils/generateToken.js';
 
+function isNonEmptyString(val) {
+  return typeof val === 'string' && val.trim().length > 0;
+}
+
 // @desc    Register a new student
 // @route   POST /api/auth/register
 // @access  Public
@@ -9,12 +13,13 @@ export const registerUser = async (req, res, next) => {
     const { name, registrationId, email, password, course, hostel } = req.body;
 
     if (
-      !name?.trim() ||
-      !registrationId?.trim() ||
-      !email?.trim() ||
+      !isNonEmptyString(name) ||
+      !isNonEmptyString(registrationId) ||
+      !isNonEmptyString(email) ||
+      typeof password !== 'string' ||
       !password ||
-      !course?.trim() ||
-      !hostel?.trim()
+      !isNonEmptyString(course) ||
+      !isNonEmptyString(hostel)
     ) {
       res.status(400);
       throw new Error(
@@ -30,13 +35,13 @@ export const registerUser = async (req, res, next) => {
     const normalizedRegId = registrationId.trim();
     const normalizedEmail = email.trim().toLowerCase();
 
-    const existingRegId = await User.findOne({ registrationId: normalizedRegId });
+    const existingRegId = await User.findOne({ registrationId: normalizedRegId }).lean();
     if (existingRegId) {
       res.status(400);
       throw new Error('An account with this Registration ID already exists.');
     }
 
-    const existingEmail = await User.findOne({ email: normalizedEmail });
+    const existingEmail = await User.findOne({ email: normalizedEmail }).lean();
     if (existingEmail) {
       res.status(400);
       throw new Error('An account with this university email already exists.');
@@ -71,7 +76,12 @@ export const loginUser = async (req, res, next) => {
   try {
     const { registrationId, email, password } = req.body;
 
-    if (!registrationId?.trim() || !email?.trim() || !password) {
+    if (
+      !isNonEmptyString(registrationId) ||
+      !isNonEmptyString(email) ||
+      typeof password !== 'string' ||
+      !password
+    ) {
       res.status(400);
       throw new Error('Registration ID, university email, and password are required.');
     }

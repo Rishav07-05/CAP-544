@@ -10,10 +10,10 @@ export default function CategoryFilter({ selected, onSelect }) {
             key={category.id}
             type="button"
             onClick={() => onSelect(category.id)}
-            className={`whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer ${
+            className={`whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors duration-150 cursor-pointer ${
               isActive
-                ? 'bg-[#71816C] text-white border border-[#71816C] shadow-xs'
-                : 'bg-[#F8F6F0] text-[#424743] border border-[#E5E2DA] hover:bg-white hover:text-[#303331]'
+                ? 'bg-[#FA3518] text-black font-semibold border border-[#FA3518]'
+                : 'bg-[#111111] text-[#CFBFA0/75] border border-[#292929] hover:border-[#FA3518]/60 hover:text-[#CFBFA0]'
             }`}
           >
             {category.label}

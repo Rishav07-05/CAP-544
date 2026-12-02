@@ -32,6 +32,12 @@ export function AuthProvider({ children }) {
     };
 
     restoreSession();
+
+    const handleUnauthorized = () => {
+      setUser(null);
+    };
+    window.addEventListener('lpu-hooks:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('lpu-hooks:unauthorized', handleUnauthorized);
   }, []);
 
   const register = async ({ name, registrationId, email, password, course, hostel }) => {

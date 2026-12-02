@@ -7,18 +7,20 @@ export default function Button({
   ...props
 }) {
   const base =
-    'inline-flex items-center justify-center gap-2 font-medium rounded-[10px] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#71816C]/30 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+    'inline-flex items-center justify-center gap-2 font-bold rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#FA3518]/40 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer';
 
   const variants = {
-    primary: 'bg-[#303331] text-white hover:bg-[#424743] shadow-[0_1px_2px_rgba(48,51,49,0.12)]',
+    primary: 'bg-[#FA3518] text-black hover:bg-[#D92B14] active:bg-[#D92B14]',
     secondary:
-      'bg-white text-[#303331] border border-[#E5E2DA] hover:bg-[#F8F6F0] hover:border-[#D5D0C5]',
-    sand: 'bg-[#E9E1D2] text-[#303331] hover:bg-[#DFD5C2]',
-    sage: 'bg-[#71816C] text-white hover:bg-[#5F6E5A] shadow-[0_1px_2px_rgba(48,51,49,0.1)]',
-    success: 'bg-[#71816C] text-white hover:bg-[#5F6E5A] shadow-[0_1px_2px_rgba(48,51,49,0.1)]',
-    terracotta: 'bg-[#C47B55] text-white hover:bg-[#B26B46]',
-    danger: 'bg-[#C47B55] text-white hover:bg-[#B26B46]',
-    ghost: 'bg-transparent text-[#424743] hover:text-[#303331] hover:bg-[#E9E1D2]/50',
+      'bg-[#111111] text-[#CFBFA0] border border-[#292929] hover:border-[#FA3518] hover:text-[#FA3518] focus:border-[#FA3518]',
+    sand: 'bg-[#181818] text-[#CFBFA0] border border-[#292929] hover:border-[#FA3518] hover:text-[#FA3518]',
+    sage: 'bg-[#FA3518] text-black hover:bg-[#D92B14] active:bg-[#D92B14]',
+    success: 'bg-[#FA3518] text-black hover:bg-[#D92B14] active:bg-[#D92B14]',
+    terracotta:
+      'bg-[#181818] text-[#FA3518] border border-[#FA3518]/40 hover:bg-[#FA3518] hover:text-black',
+    danger:
+      'bg-[#181818] text-[#FA3518] border border-[#FA3518]/40 hover:bg-[#FA3518] hover:text-black',
+    ghost: 'bg-transparent text-[#CFBFA0]/80 hover:text-[#CFBFA0] hover:bg-[#181818]',
   };
 
   const sizes = {

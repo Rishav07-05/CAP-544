@@ -79,6 +79,51 @@ const postSchema = new mongoose.Schema(
       enum: ['open', 'closed', 'cancelled'],
       default: 'open',
     },
+    // Team Collaboration fields
+    lookingForTeammates: {
+      type: Boolean,
+      default: false,
+    },
+    requiredSkills: {
+      type: [String],
+      default: [],
+    },
+    teamSize: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 50,
+    },
+    availableTeamPositions: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 50,
+    },
+    preferredRoles: {
+      type: [String],
+      default: [],
+    },
+    teamDescription: {
+      type: String,
+      default: '',
+      trim: true,
+      maxlength: [500, 'Team description cannot exceed 500 characters'],
+    },
+    // QR Check-in fields (stored as SHA-256 hash, never raw token)
+    checkInTokenHash: {
+      type: String,
+      default: '',
+      select: false,
+    },
+    checkInActive: {
+      type: Boolean,
+      default: false,
+    },
+    checkInGeneratedAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: { createdAt: true, updatedAt: true },
